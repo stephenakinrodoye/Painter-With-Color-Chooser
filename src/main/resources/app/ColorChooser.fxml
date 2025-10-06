@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox xmlns="http://javafx.com/javafx/21.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="app.ColorChooserController"
+      spacing="8" padding="12">
+    <GridPane hgap="8" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints/>
+        </columnConstraints>
+
+        <children>
+            <Label text="Red:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Slider fx:id="redSlider" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <TextField fx:id="redTextField" prefWidth="50" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+
+            <Label text="Green:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Slider fx:id="greenSlider" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <TextField fx:id="greenTextField" prefWidth="50" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+
+            <Label text="Blue:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Slider fx:id="blueSlider" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <TextField fx:id="blueTextField" prefWidth="50" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+
+            <Label text="Alpha:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Slider fx:id="alphaSlider" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <TextField fx:id="alphaTextField" prefWidth="50" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+        </children>
+    </GridPane>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Preview:"/>
+        <Rectangle fx:id="previewRect" width="120" height="48" stroke="BLACK" arcWidth="8" arcHeight="8"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button fx:id="okBtn" text="OK" onAction="#onOk"/>
+        <Button fx:id="cancelBtn" text="Cancel" onAction="#onCancel"/>
+    </HBox>
+</VBox>

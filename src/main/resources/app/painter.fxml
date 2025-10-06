@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.PainterController">
+    <top>
+        <ToolBar>
+            <Label text="Brush Size:"/>
+            <Slider fx:id="sizeSlider" prefWidth="200"/>
+            <Label text="px"/>
+            <Label text="(" />
+            <Label fx:id="sizeLabel" text="8"/>
+            <Label text=")" />
+
+            <Separator/>
+
+            <Label text="Color:"/>
+            <Rectangle fx:id="colorSwatch" arcWidth="6" arcHeight="6" stroke="BLACK"/>
+
+            <Button fx:id="chooseColorBtn" text="Choose Color" onAction="#onChooseColor"/>
+            <Button fx:id="clearBtn" text="Clear" onAction="#onClear"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <StackPane>
+            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+            <Canvas fx:id="canvas" width="900" height="600"/>
+        </StackPane>
+    </center>
+</BorderPane>
